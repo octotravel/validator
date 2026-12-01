@@ -943,6 +943,7 @@ __metadata:
     ts-enum-util: "npm:4.0.2"
     tsx: "npm:4.20.6"
     typescript: "npm:5.7.2"
+    undici: "npm:7.30.2"
     uuid: "npm:9.0.0"
     vitest: "npm:4.0.5"
     vitest-mock-extended: "npm:3.1.0"
@@ -5936,6 +5937,13 @@ __metadata:
   version: 7.16.0
   resolution: "undici-types@npm:7.16.0"
   checksum: 10c0/3033e2f2b5c9f1504bdc5934646cb54e37ecaca0f9249c983f7b1fc2e87c6d18399ebb05dc7fd5419e02b2e915f734d872a65da2e3eeed1813951c427d33cc9a
+  languageName: node
+  linkType: hard
+
+"undici@npm:7.30.2":
+  version: 7.30.2
+  resolution: "undici@npm:7.30.2"
+  checksum: 10c0/806e17f14fb49d2b63be314cf2be68efbe105469118b366d19a3cb6fd6686089220c74c1e8e947e6b337a16ff434c10c3860f3e637db314381c4ce8c071c3daf
   languageName: node
   linkType: hard
 
