@@ -2,6 +2,8 @@ import { fetchRetry, RequestContext, SubRequestContext } from '@octocloud/core';
 import { CapabilityId } from '@octocloud/types';
 import { asyncLocalStorage } from '../../../../../di/asyncLocalStorage';
 import { Context } from '../context/Context';
+import { DestinationPolicy } from './DestinationGuard';
+import { createGuardedFetch, defaultGuardedFetch } from './guardedFetch';
 import { Result } from './types';
 
 export interface FetchData {
@@ -13,16 +15,20 @@ export interface FetchData {
 export class Client {
   private readonly capabilities: CapabilityId[];
   private readonly headers: Record<string, string>;
+  protected readonly guardedFetch: (request: Request) => Promise<Response>;
   public constructor({
     capabilities,
     headers,
+    policy,
   }: {
     capabilities?: CapabilityId[];
     url: string;
     headers: Record<string, string>;
+    policy?: DestinationPolicy;
   }) {
     this.capabilities = capabilities ?? [];
     this.headers = headers;
+    this.guardedFetch = policy ? createGuardedFetch(policy) : defaultGuardedFetch();
   }
 
   protected fetch = async <T>(data: FetchData): Promise<Result<T>> => {
@@ -52,7 +58,10 @@ export class Client {
       });
     }
 
-    const res = await fetchRetry(req, { subRequestContext: subRequestContext });
+    const res = await fetchRetry(req, {
+      subRequestContext: subRequestContext,
+      fetchImplementation: this.guardedFetch,
+    });
 
     if (ventrataRequestContext && subRequestContext) {
       const subRequestData = subRequestContext.getRequestData();

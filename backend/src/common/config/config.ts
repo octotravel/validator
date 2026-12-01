@@ -103,6 +103,11 @@ const schema = {
     optional: true,
     default: true,
   },
+  APP_ALLOW_PRIVATE_DESTINATIONS: {
+    type: Boolean,
+    optional: true,
+    default: false,
+  },
 } as const;
 
 export type Env = EnvType<typeof schema> & {
